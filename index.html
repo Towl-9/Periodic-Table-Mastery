@@ -6,6 +6,7 @@
     <title>Table - Periodic Table Mastery</title>
     <link rel="stylesheet" href="reset.css">
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <header>
@@ -21,16 +22,52 @@
     </header>
 
     <main>
-        <section>
-            <div>
+        <section class="study-controls">
+            <div class="controls-left">
                 <h2>Controls</h2>
                 <p>Interactive table controls for hiding info, adding info, and choosing what clicking reveals.</p>
+                <div class="control-actions">
+                    <button type="button" class="btn" id="btn-hide-info">Hide Info</button>
+                    <button type="button" class="btn" id="btn-show-info">Add Info</button>
+                    <button type="button" class="btn" id="btn-hover-reveal">Hover Reveal</button>
+                </div>
             </div>
 
+            <div class="controls-checkboxes">
+                <label><input type="checkbox" id="chk-num" checked> Atomic #</label>
+                <label><input type="checkbox" id="chk-sym" checked> Symbol</label>
+                <label><input type="checkbox" id="chk-name" checked> Name</label>
+                <label><input type="checkbox" id="chk-mass" checked> Mass</label>
+                <label><input type="checkbox" id="chk-group"> Group</label>
+                <label><input type="checkbox" id="chk-period"> Period</label>
+                <label><input type="checkbox" id="chk-block"> Block</label>
+                <label><input type="checkbox" id="chk-cat" checked> Category</label>
+            </div>
         </section>
 
-        <section>
+        <section class="periodic-table-section">
             <h2>Periodic Table</h2>
+            <div class="element-info-box">
+                <h3>Element Info</h3>
+                <p id="element-info-content">Click any element in the periodic table to inspect its properties.</p>
+            </div>
+
+            <!-- Dynamic Periodic Grid Container -->
+            <div class="table-scroll-container">
+                <div id="periodic-grid" class="periodic-grid"></div>
+            </div>
+
+            <div class="table-actions">
+                <button type="button" class="btn-toggle" id="btn-toggle-fblock">[-] Hide Lanthanoids &amp; Actinoids</button>
+            </div>
+
+            <!-- Lanthanoids and Actinoids (f-block) container -->
+            <div id="f-block-container" class="f-block-wrapper">
+                <div class="f-block-label">Lanthanoids (57–71)</div>
+                <div id="lanthanoid-row" class="f-block-grid"></div>
+                <div class="f-block-label">Actinoids (89–103)</div>
+                <div id="actinoid-row" class="f-block-grid"></div>
+            </div>
         </section>
     </main>
 
