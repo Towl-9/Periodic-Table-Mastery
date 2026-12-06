@@ -4,13 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About - Periodic Table Mastery</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="reset.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header>
-        <h1>Periodic Table Mastery</h1>
-        <nav>
+        <div class="header-brand">
+            <img src="icon.svg" alt="Flat atom icon" class="site-logo" width="36" height="36">
+            <h1><a href="index.html">Periodic Table Mastery</a></h1>
+        </div>
+        <nav class="header-nav" aria-label="Main Navigation">
             <ul>
                 <li><a href="index.html">Table</a></li>
                 <li><a href="resources.html">Resources</a></li>
@@ -23,12 +27,28 @@
     <main>
         <section class="content-block">
             <h2>Why This Website Exists</h2>
-            <p>Many high school and college chemistry classes require students to memorize the periodic table for quizzes and exams. I remember going through the horrors of trying to memorize each and every element, and how a periodic table that I could constantly quiz myself with instead of having all the information displayed at once would have been amazing.Here it is!</p>
+            <p>Many high school and college chemistry classes require students to memorize the periodic table for quizzes and exams. I remember going through the challenges of trying to memorize each and every element, and how a periodic table that I could constantly quiz myself with instead of having all the information displayed at once would have been amazing. Here it is!</p>
+        </section>
+
+        <section class="content-block">
+            <h3>Sources</h3>
+            <ul class="tips-list">
+                <li><strong>IUPAC &amp; NIST:</strong> Element names, chemical symbols, atomic numbers, and standard atomic weights.</li>
+                <li><strong>Dryicons:</strong> Flat Atom Icon used for the site logo and favicon.</li>
+                <li><strong>W3Schools & MDN Web Docs:</strong> HTML, CSS, and JavaScript web development reference.</li>
+            </ul>
+            <div class="resource-links">
+                <a href="https://www.w3schools.com/" target="_blank" rel="noopener noreferrer" class="resource-link">W3Schools</a>
+                <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer" class="resource-link">MDN Web Docs</a>
+                <a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener noreferrer" class="resource-link">IUPAC</a>
+                <a href="https://www.nist.gov/" target="_blank" rel="noopener noreferrer" class="resource-link">NIST</a>
+                <a href="https://dryicons.com/icon/flat-atom-icon-11186" target="_blank" rel="noopener noreferrer" class="resource-link">Dryicons</a>
+            </div>
         </section>
     </main>
 
     <footer>
-        <p>Sources, Info, Copyright &copy; 2026 Periodic Table Mastery</p>
+        <p>Sources: IUPAC &amp; NIST &bull; <a href="https://dryicons.com/icon/flat-atom-icon-11186" target="_blank" rel="noopener noreferrer">Flat Atom Icon by Dryicons</a> &bull; Copyright &copy; 2026 Periodic Table Mastery</p>
     </footer>
 </body>
 </html>

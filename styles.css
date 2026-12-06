@@ -12,12 +12,6 @@ body {
     flex-direction: column;
 }
 
-img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-}
-
 header {
     display: flex;
     justify-content: space-between;
@@ -27,10 +21,27 @@ header {
     border-bottom: 2px solid #333333;
 }
 
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+}
+
+.site-logo {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
 header h1 {
     font-size: 1.4rem;
     font-weight: bold;
-    padding: 1rem 1.25rem;
+}
+
+header h1 a {
+    color: white;
+    text-decoration: none;
 }
 
 nav ul {
@@ -176,50 +187,55 @@ body li {
     gap: 1rem;
 }
 
-.element-info-box {
+.table-viewport {
     width: 100%;
-    max-width: 750px;
-    background-color: #e2e8f0;
-    border: 2px solid rgb(21, 23, 63);
+    overflow: hidden;
+    position: relative;
+    cursor: grab;
+    touch-action: none;
+    border: 1px solid #94a3b8;
     border-radius: 6px;
-    padding: 0.75rem 1.25rem;
-    text-align: center;
+    background-color: #e2e8f0;
 }
 
-.element-info-box p {
-    font-size: 0.95rem;
-    margin: 0;
+.table-viewport.is-dragging {
+    cursor: grabbing;
 }
 
-.table-scroll-container {
-    width: 100%;
-    overflow-x: auto;
-    padding-bottom: 0.5rem;
+.table-stage {
+    width: 1360px;
+    padding: 18px;
+    transform-origin: 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
 }
 
 .periodic-grid {
     display: grid;
-    grid-template-columns: repeat(18, minmax(48px, 1fr));
-    grid-template-rows: repeat(7, minmax(56px, 1fr));
-    gap: 3px;
-    min-width: 960px;
+    grid-template-columns: repeat(18, 1fr);
+    grid-template-rows: repeat(7, minmax(74px, auto));
+    gap: 4px;
+    width: 100%;
 }
 
 .element-tile {
     border: 1px solid #94a3b8;
     border-radius: 4px;
     background-color: #ffffff;
-    padding: 2px;
+    padding: 4px 3px;
+    min-height: 74px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
+    gap: 2px;
     text-align: center;
-    cursor: pointer;
     user-select: none;
     transition: transform 0.12s ease, box-shadow 0.12s ease;
     font-size: 0.75rem;
-    line-height: 1.1;
+    line-height: 1.15;
 }
 
 .element-tile:hover {
@@ -229,37 +245,48 @@ body li {
 }
 
 .el-num {
-    font-size: 0.65rem;
+    font-size: 0.7rem;
     font-weight: bold;
     align-self: flex-start;
     color: #475569;
+    flex-shrink: 0;
 }
 
 .el-sym {
-    font-size: 1.05rem;
+    font-size: 1.15rem;
     font-weight: bold;
     color: #0f172a;
+    flex-shrink: 0;
 }
 
 .el-name {
-    font-size: 0.58rem;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-size: 0.62rem;
+    width: 100%;
     color: #334155;
+    flex-shrink: 0;
+    overflow-wrap: break-word;
 }
 
 .el-mass {
-    font-size: 0.55rem;
+    font-size: 0.6rem;
     color: #64748b;
+    flex-shrink: 0;
 }
 
-.el-grp-per,
+.el-coords {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.el-grp,
+.el-per,
 .el-block {
     display: none;
-    font-size: 0.52rem;
+    font-size: 0.56rem;
     color: #64748b;
+    flex-shrink: 0;
 }
 
 .cat-alkali { background-color: #fee2e2; border-color: #ef4444; }
@@ -277,10 +304,12 @@ body li {
 .periodic-table-section.hide-sym .el-sym { visibility: hidden; }
 .periodic-table-section.hide-name .el-name { visibility: hidden; }
 .periodic-table-section.hide-mass .el-mass { visibility: hidden; }
-.periodic-table-section.show-grp .el-grp-per { display: block; }
+.periodic-table-section.show-grp .el-grp { display: inline; }
+.periodic-table-section.show-per .el-per { display: inline; }
 .periodic-table-section.show-block .el-block { display: block; }
 
-.periodic-table-section.hide-cat .element-tile {
+.periodic-table-section.hide-cat:not(.mode-hover-reveal) .element-tile,
+.periodic-table-section.hide-cat.mode-hover-reveal .element-tile:not(:hover) {
     background-color: #ffffff !important;
     border-color: #94a3b8 !important;
 }
@@ -292,8 +321,13 @@ body li {
     visibility: visible !important;
 }
 
-.periodic-table-section.mode-hover-reveal.hide-cat .element-tile:hover {
-    border-color: #0284c7 !important;
+.periodic-table-section.mode-hover-reveal .element-tile:hover .el-grp,
+.periodic-table-section.mode-hover-reveal .element-tile:hover .el-per {
+    display: inline !important;
+}
+
+.periodic-table-section.mode-hover-reveal .element-tile:hover .el-block {
+    display: block !important;
 }
 
 .f-block-wrapper {
@@ -302,8 +336,7 @@ body li {
     align-items: center;
     gap: 0.4rem;
     width: 100%;
-    margin-top: 0.5rem;
-    overflow-x: auto;
+    margin-top: 0.25rem;
 }
 
 .f-block-label {
@@ -314,15 +347,17 @@ body li {
 
 .f-block-grid {
     display: grid;
-    grid-template-columns: repeat(15, minmax(48px, 1fr));
-    gap: 3px;
-    min-width: 800px;
+    grid-template-columns: repeat(15, 1fr);
+    grid-auto-rows: minmax(74px, auto);
+    gap: 4px;
+    width: 83.333%;
 }
 
 .table-actions {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    margin-top: 0.5rem;
+    gap: 0.5rem;
 }
 
 .btn-toggle {
@@ -364,6 +399,48 @@ body li {
     text-align: center;
 }
 
+.resource-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+}
+
+.resource-link {
+    display: inline-block;
+    padding: 0.45rem 0.9rem;
+    background-color: rgb(21, 23, 63);
+    color: white;
+    border-radius: 4px;
+    font-size: 0.88rem;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.resource-link:hover {
+    background-color: #0284c7;
+}
+
+.video-embed {
+    width: 100%;
+    max-width: 640px;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+    border: 2px solid rgb(21, 23, 63);
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: black;
+}
+
+.video-embed iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
 footer {
     color: white;
     background-color: rgb(21, 23, 63);
@@ -373,14 +450,24 @@ footer {
     font-weight: bold;
 }
 
+footer a {
+    color: #93c5fd;
+    text-decoration: underline;
+}
+
+footer p {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
 @media (max-width: 768px) {
     header {
         flex-direction: column;
         align-items: stretch;
     }
 
-    header h1 {
-        text-align: center;
+    .header-brand {
+        justify-content: center;
         border-bottom: 2px solid #333333;
     }
 

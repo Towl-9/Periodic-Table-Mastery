@@ -3,15 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Table - Periodic Table Mastery</title>
+    <title>Periodic Table Mastery</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="reset.css">
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
 </head>
 <body>
     <header>
-        <h1>Periodic Table Mastery</h1>
-        <nav>
+        <div class="header-brand">
+            <img src="icon.svg" alt="Flat atom icon" class="site-logo" width="36" height="36">
+            <h1><a href="index.html">Periodic Table Mastery</a></h1>
+        </div>
+        <nav class="header-nav" aria-label="Main Navigation">
             <ul>
                 <li><a href="index.html" class="active">Table</a></li>
                 <li><a href="resources.html">Resources</a></li>
@@ -25,10 +29,10 @@
         <section class="study-controls">
             <div class="controls-left">
                 <h2>Controls</h2>
-                <p>Interactive table controls for hiding info, adding info, and choosing what clicking reveals.</p>
+                <p>Interactive table controls for hiding info, showing info, and choosing what hovering reveals. Select "Hover Reveal" to activate it.</p>
                 <div class="control-actions">
-                    <button type="button" class="btn" id="btn-hide-info">Hide Info</button>
-                    <button type="button" class="btn" id="btn-show-info">Add Info</button>
+                    <button type="button" class="btn" id="btn-hide-info">Hide All</button>
+                    <button type="button" class="btn" id="btn-show-info">Show All</button>
                     <button type="button" class="btn" id="btn-hover-reveal">Hover Reveal</button>
                 </div>
             </div>
@@ -38,41 +42,38 @@
                 <label><input type="checkbox" id="chk-sym" checked> Symbol</label>
                 <label><input type="checkbox" id="chk-name" checked> Name</label>
                 <label><input type="checkbox" id="chk-mass" checked> Mass</label>
-                <label><input type="checkbox" id="chk-group"> Group</label>
-                <label><input type="checkbox" id="chk-period"> Period</label>
-                <label><input type="checkbox" id="chk-block"> Block</label>
+                <label><input type="checkbox" id="chk-group" checked> Group</label>
+                <label><input type="checkbox" id="chk-period" checked> Period</label>
+                <label><input type="checkbox" id="chk-block" checked> Block</label>
                 <label><input type="checkbox" id="chk-cat" checked> Category</label>
             </div>
         </section>
 
         <section class="periodic-table-section">
             <h2>Periodic Table</h2>
-            <div class="element-info-box">
-                <h3>Element Info</h3>
-                <p id="element-info-content">Click any element in the periodic table to inspect its properties.</p>
-            </div>
-
-            <!-- Dynamic Periodic Grid Container -->
-            <div class="table-scroll-container">
-                <div id="periodic-grid" class="periodic-grid"></div>
-            </div>
 
             <div class="table-actions">
-                <button type="button" class="btn-toggle" id="btn-toggle-fblock">[-] Hide Lanthanoids &amp; Actinoids</button>
+                <button type="button" class="btn-toggle" id="btn-zoom-out">-</button>
+                <button type="button" class="btn-toggle" id="btn-zoom-reset">Reset View (100%)</button>
+                <button type="button" class="btn-toggle" id="btn-zoom-in">+</button>
             </div>
 
-            <!-- Lanthanoids and Actinoids (f-block) container -->
-            <div id="f-block-container" class="f-block-wrapper">
-                <div class="f-block-label">Lanthanoids (57–71)</div>
-                <div id="lanthanoid-row" class="f-block-grid"></div>
-                <div class="f-block-label">Actinoids (89–103)</div>
-                <div id="actinoid-row" class="f-block-grid"></div>
+            <div id="table-viewport" class="table-viewport">
+                <div id="table-stage" class="table-stage">
+                    <div id="periodic-grid" class="periodic-grid"></div>
+                    <div id="f-block-container" class="f-block-wrapper">
+                        <div class="f-block-label">Lanthanoids (57–71)</div>
+                        <div id="lanthanoid-row" class="f-block-grid"></div>
+                        <div class="f-block-label">Actinoids (89–103)</div>
+                        <div id="actinoid-row" class="f-block-grid"></div>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>Sources, Info, Copyright &copy; 2026 Periodic Table Mastery</p>
+        <p>Sources: IUPAC &amp; NIST &bull; <a href="https://dryicons.com/icon/flat-atom-icon-11186" target="_blank" rel="noopener noreferrer">Flat Atom Icon by Dryicons</a> &bull; Copyright &copy; 2026 Periodic Table Mastery</p>
     </footer>
 </body>
 </html>

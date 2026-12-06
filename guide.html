@@ -4,13 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Guide - Periodic Table Mastery</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="reset.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header>
-        <h1>Periodic Table Mastery</h1>
-        <nav>
+        <div class="header-brand">
+            <img src="icon.svg" alt="Flat atom icon" class="site-logo" width="36" height="36">
+            <h1><a href="index.html">Periodic Table Mastery</a></h1>
+        </div>
+        <nav class="header-nav" aria-label="Main Navigation">
             <ul>
                 <li><a href="index.html">Table</a></li>
                 <li><a href="resources.html">Resources</a></li>
@@ -29,13 +33,25 @@
         <section class="content-block">
             <h3>Instructions</h3>
             <ul class="tips-list">
-                <li>Study Controls: Use the controls above the table to hide/show element names, symbols, atomic numbers, or atomic masses entirely, when they are clicked on, or when they are hovered on.</li>
+                <li><strong>Study Controls:</strong> Use the checkboxes above the table to hide or show element names, symbols, atomic numbers, atomic masses, groups, periods, blocks, or category colors.</li>
+                <li><strong>Hide Info &amp; Add Info:</strong> Click <em>Hide Info</em> to uncheck all properties at once for a blank quiz grid, or click <em>Add Info</em> to turn every property back on.</li>
+                <li><strong>Hover Reveal:</strong> Activate Hover Reveal to temporarily peek at any hidden properties when you move your cursor over an element tile. It's a great way to test your knowledge; it's like flashcards.</li>
+                <li><strong>Zoom &amp; Drag:</strong> Use the <em>-</em>, <em>Reset View</em>, and <em>+</em> buttons (or scroll with your mouse wheel) to zoom in and out, and click and drag anywhere on the table to pan around.</li>
+            </ul>
+        </section>
+
+        <section class="content-block">
+            <h3>Suggested Study Routine</h3>
+            <ul class="tips-list">
+                <li><strong>Step 1 — Symbol Recall:</strong> Uncheck <em>Name</em> and <em>Mass</em>, turn on <em>Hover Reveal</em>, and work across each row naming the elements out loud before hovering to check your answer.</li>
+                <li><strong>Step 2 — Name-to-Symbol Practice:</strong> Check <em>Name</em> and uncheck <em>Symbol</em> to practice recalling 1- and 2-letter chemical symbols, paying close attention to Latin-based symbols like Na, Fe, Au, and Pb.</li>
+                <li><strong>Step 3 — Blank Grid Challenge:</strong> Click <em>Hide Info</em> and turn on <em>Hover Reveal</em> to test whether you can locate elements strictly by their group, period, and block position.</li>
             </ul>
         </section>
     </main>
 
     <footer>
-        <p>Sources, Info, Copyright &copy; 2026 Periodic Table Mastery</p>
+        <p>Sources: IUPAC &amp; NIST &bull; <a href="https://dryicons.com/icon/flat-atom-icon-11186" target="_blank" rel="noopener noreferrer">Flat Atom Icon by Dryicons</a> &bull; Copyright &copy; 2026 Periodic Table Mastery</p>
     </footer>
 </body>
 </html>

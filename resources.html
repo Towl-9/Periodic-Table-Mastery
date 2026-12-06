@@ -4,13 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Resources - Periodic Table Mastery</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="reset.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header>
-        <h1>Periodic Table Mastery</h1>
-        <nav>
+        <div class="header-brand">
+            <img src="icon.svg" alt="Flat atom icon" class="site-logo" width="36" height="36">
+            <h1><a href="index.html">Periodic Table Mastery</a></h1>
+        </div>
+        <nav class="header-nav" aria-label="Main Navigation">
             <ul>
                 <li><a href="index.html">Table</a></li>
                 <li><a href="resources.html" class="active">Resources</a></li>
@@ -29,15 +33,27 @@
         <section class="content-block">
             <h3>Study Tips &amp; Reference Links</h3>
             <ul class="tips-list">
-                <li>Memorize elements in small groups (such as Alkali Metals, Halogens, and Noble Gases) rather than all at once.</li>
-                <li>Pay extra attention to elements with Latin symbols like Sodium (Na), Iron (Fe), Gold (Au), and Lead (Pb).</li>
-                <li>Listen to the periodic table song as often as you can, even while you sleep. It'll start to come back to you like the alphabet aften a while.</li>
+                <li><strong>Group-by-Group Practice:</strong> Memorize elements in small groups rather than all at once. Personally, I went through each row getting down 2-3 at a time.</li>
+                <li><strong>Latin Symbols:</strong> Pay extra attention to elements with Latin symbols like Sodium (Na), Iron (Fe), Gold (Au), and Lead (Pb).</li>
+                <li><strong>Audio Repetition:</strong> Listen to the periodic table song as often as you can, even while you rest. It will start to come back to you like the alphabet after a while.</li>
             </ul>
+            <div class="resource-links">
+                <a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener noreferrer" class="resource-link">IUPAC Periodic Table</a>
+                <a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/" target="_blank" rel="noopener noreferrer" class="resource-link">PubChem Periodic Table</a>
+                <a href="https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html" target="_blank" rel="noopener noreferrer" class="resource-link">NIST Atomic Spectra Data</a>
+            </div>
+        </section>
+
+        <section class="content-block">
+            <h3>The Periodic Table Song</h3>
+            <div class="video-embed">
+                <iframe src="https://www.youtube.com/embed/rz4Dd1I_fX0" title="The Periodic Table Song" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
         </section>
     </main>
 
     <footer>
-        <p>Sources, Info, Copyright &copy; 2026 Periodic Table Mastery</p>
+        <p>Sources: IUPAC &amp; NIST &bull; <a href="https://dryicons.com/icon/flat-atom-icon-11186" target="_blank" rel="noopener noreferrer">Flat Atom Icon by Dryicons</a> &bull; Copyright &copy; 2026 Periodic Table Mastery</p>
     </footer>
 </body>
 </html>

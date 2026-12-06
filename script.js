@@ -55,7 +55,7 @@ const elements = [
   { num: 54, sym: "Xe", name: "Xenon", mass: "131.29", grp: 18, per: 5, cat: "noble", block: "p" },
   { num: 55, sym: "Cs", name: "Cesium", mass: "132.91", grp: 1, per: 6, cat: "alkali", block: "s" },
   { num: 56, sym: "Ba", name: "Barium", mass: "137.33", grp: 2, per: 6, cat: "alkaline", block: "s" },
-  { num: "57-71", sym: "La-Lu", name: "Lanthanoids", mass: "138-175", grp: 3, per: 6, cat: "lanthanoid", block: "f", isPlaceholder: true },
+  { num: "57-71", sym: "La-Lu", name: "Lanthanoids", mass: "138-175", grp: 3, per: 6, cat: "lanthanoid", block: "f" },
   { num: 72, sym: "Hf", name: "Hafnium", mass: "178.49", grp: 4, per: 6, cat: "transition", block: "d" },
   { num: 73, sym: "Ta", name: "Tantalum", mass: "180.95", grp: 5, per: 6, cat: "transition", block: "d" },
   { num: 74, sym: "W", name: "Tungsten", mass: "183.84", grp: 6, per: 6, cat: "transition", block: "d" },
@@ -73,7 +73,7 @@ const elements = [
   { num: 86, sym: "Rn", name: "Radon", mass: "222", grp: 18, per: 6, cat: "noble", block: "p" },
   { num: 87, sym: "Fr", name: "Francium", mass: "223", grp: 1, per: 7, cat: "alkali", block: "s" },
   { num: 88, sym: "Ra", name: "Radium", mass: "226", grp: 2, per: 7, cat: "alkaline", block: "s" },
-  { num: "89-103", sym: "Ac-Lr", name: "Actinoids", mass: "227-266", grp: 3, per: 7, cat: "actinoid", block: "f", isPlaceholder: true },
+  { num: "89-103", sym: "Ac-Lr", name: "Actinoids", mass: "227-266", grp: 3, per: 7, cat: "actinoid", block: "f" },
   { num: 104, sym: "Rf", name: "Rutherfordium", mass: "267", grp: 4, per: 7, cat: "transition", block: "d" },
   { num: 105, sym: "Db", name: "Dubnium", mass: "268", grp: 5, per: 7, cat: "transition", block: "d" },
   { num: 106, sym: "Sg", name: "Seaborgium", mass: "269", grp: 6, per: 7, cat: "transition", block: "d" },
@@ -132,13 +132,15 @@ const state = {
   symbol: true,
   name: true,
   mass: true,
-  group: false,
-  period: false,
-  block: false,
+  group: true,
+  period: true,
+  block: true,
   category: true,
   hoverReveal: false,
-  showFBlock: true,
-  currentElement: null
+  zoom: 1,
+  panX: 0,
+  panY: 0,
+  fitScale: 1
 };
 
 function createElementTile(el, col, row) {
@@ -147,28 +149,17 @@ function createElementTile(el, col, row) {
   if (col) tile.style.gridColumn = col;
   if (row) tile.style.gridRow = row;
 
-  tile.dataset.num = el.num;
-  tile.dataset.sym = el.sym;
-  tile.dataset.name = el.name;
-  tile.dataset.mass = el.mass;
-  tile.dataset.grp = el.grp || "";
-  tile.dataset.per = el.per || "";
-  tile.dataset.block = el.block || "";
-  tile.dataset.cat = el.cat;
-
   tile.innerHTML = `
     <span class="el-num">${el.num}</span>
     <span class="el-sym">${el.sym}</span>
     <span class="el-name">${el.name}</span>
     <span class="el-mass">${el.mass}</span>
-    <span class="el-grp-per">${el.grp ? `G${el.grp} P${el.per}` : ""}</span>
+    <span class="el-coords">
+      <span class="el-grp">${el.grp ? `G${el.grp}` : ""}</span>
+      <span class="el-per">${el.per ? `P${el.per}` : ""}</span>
+    </span>
     <span class="el-block">${el.block ? `${el.block}-block` : ""}</span>
   `;
-
-  tile.addEventListener("click", () => {
-    state.currentElement = el;
-    updateElementInfo(el);
-  });
 
   return tile;
 }
@@ -201,55 +192,6 @@ function renderFBlock() {
   });
 }
 
-function updateElementInfo(el) {
-  const box = document.getElementById("element-info-content");
-  if (!box) return;
-
-  if (!el) {
-    box.textContent = "Click any element in the periodic table to inspect its properties.";
-    return;
-  }
-
-  const parts = [];
-
-  const namePart = (state.name ? el.name : "");
-  const symPart = (state.symbol ? `(${el.sym})` : "");
-  const heading = [namePart, symPart].filter(Boolean).join(" ");
-  if (heading) {
-    parts.push(`<strong>${heading}</strong>`);
-  }
-
-  if (state.atomicNumber) {
-    parts.push(`Atomic #: ${el.num}`);
-  }
-
-  if (state.mass) {
-    parts.push(`Mass: ${el.mass}`);
-  }
-
-  if (state.group && el.grp) {
-    parts.push(`Group: ${el.grp}`);
-  }
-
-  if (state.period && el.per) {
-    parts.push(`Period: ${el.per}`);
-  }
-
-  if (state.category) {
-    parts.push(el.cat.toUpperCase());
-  }
-
-  if (state.block && el.block) {
-    parts.push(`${el.block}-block`);
-  }
-
-  if (parts.length === 0) {
-    box.innerHTML = `<em>(All element info properties are currently hidden in Controls)</em>`;
-  } else {
-    box.innerHTML = parts.join(" &bull; ");
-  }
-}
-
 function applyDisplayClasses() {
   const container = document.querySelector(".periodic-table-section");
   if (!container) return;
@@ -259,13 +201,10 @@ function applyDisplayClasses() {
   container.classList.toggle("hide-name", !state.name);
   container.classList.toggle("hide-mass", !state.mass);
   container.classList.toggle("show-grp", state.group);
+  container.classList.toggle("show-per", state.period);
   container.classList.toggle("show-block", state.block);
   container.classList.toggle("hide-cat", !state.category);
   container.classList.toggle("mode-hover-reveal", state.hoverReveal);
-
-  if (state.currentElement) {
-    updateElementInfo(state.currentElement);
-  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -291,6 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
       chk.addEventListener("change", (e) => {
         state[prop] = e.target.checked;
         applyDisplayClasses();
+        updateTableTransform();
       });
     }
   });
@@ -298,26 +238,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnHideAll = document.getElementById("btn-hide-info");
   if (btnHideAll) {
     btnHideAll.addEventListener("click", () => {
-      state.atomicNumber = false;
-      state.symbol = false;
-      state.name = false;
-      state.mass = false;
-      state.category = false;
+      Object.values(propMap).forEach(prop => {
+        state[prop] = false;
+      });
       syncCheckboxes();
       applyDisplayClasses();
+      updateTableTransform();
     });
   }
 
   const btnShowAll = document.getElementById("btn-show-info");
   if (btnShowAll) {
     btnShowAll.addEventListener("click", () => {
-      state.atomicNumber = true;
-      state.symbol = true;
-      state.name = true;
-      state.mass = true;
-      state.category = true;
+      Object.values(propMap).forEach(prop => {
+        state[prop] = true;
+      });
       syncCheckboxes();
       applyDisplayClasses();
+      updateTableTransform();
     });
   }
 
@@ -330,17 +268,131 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const btnToggleFBlock = document.getElementById("btn-toggle-fblock");
-  const fblockSection = document.getElementById("f-block-container");
-  if (btnToggleFBlock && fblockSection) {
-    btnToggleFBlock.addEventListener("click", () => {
-      state.showFBlock = !state.showFBlock;
-      fblockSection.style.display = state.showFBlock ? "flex" : "none";
-      btnToggleFBlock.textContent = state.showFBlock
-        ? "[-] Hide Lanthanoids & Actinoids"
-        : "[+] Show Lanthanoids & Actinoids";
+  const viewport = document.getElementById("table-viewport");
+  const stage = document.getElementById("table-stage");
+  const btnZoomIn = document.getElementById("btn-zoom-in");
+  const btnZoomOut = document.getElementById("btn-zoom-out");
+  const btnZoomReset = document.getElementById("btn-zoom-reset");
+
+  function updateTableTransform() {
+    if (!viewport || !stage) return;
+
+    const vpWidth = viewport.clientWidth;
+    const stageW = stage.offsetWidth;
+    const stageH = stage.offsetHeight;
+    if (!vpWidth || !stageW || !stageH) return;
+
+    state.fitScale = vpWidth / stageW;
+    const baseHeight = Math.ceil(stageH * state.fitScale);
+    viewport.style.height = `${baseHeight}px`;
+
+    const totalScale = state.fitScale * state.zoom;
+    const scaledW = stageW * totalScale;
+    const scaledH = stageH * totalScale;
+
+    if (scaledW <= vpWidth) {
+      state.panX = (vpWidth - scaledW) / 2;
+    } else {
+      const minX = vpWidth - scaledW;
+      state.panX = Math.min(0, Math.max(minX, state.panX));
+    }
+
+    if (scaledH <= baseHeight) {
+      state.panY = (baseHeight - scaledH) / 2;
+    } else {
+      const minY = baseHeight - scaledH;
+      state.panY = Math.min(0, Math.max(minY, state.panY));
+    }
+
+    stage.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${totalScale})`;
+
+    if (btnZoomReset) {
+      btnZoomReset.textContent = `Reset View (${Math.round(state.zoom * 100)}%)`;
+    }
+  }
+
+  function applyZoom(newZoom, originX, originY) {
+    if (!viewport || !stage) return;
+    const clamped = Math.min(3.5, Math.max(0.5, newZoom));
+    const oldScale = state.fitScale * state.zoom;
+    const newScale = state.fitScale * clamped;
+
+    const ox = originX !== undefined ? originX : viewport.clientWidth / 2;
+    const oy = originY !== undefined ? originY : viewport.clientHeight / 2;
+
+    state.panX = ox - ((ox - state.panX) / oldScale) * newScale;
+    state.panY = oy - ((oy - state.panY) / oldScale) * newScale;
+    state.zoom = clamped;
+    updateTableTransform();
+  }
+
+  if (btnZoomIn) {
+    btnZoomIn.addEventListener("click", () => applyZoom(state.zoom * 1.2));
+  }
+
+  if (btnZoomOut) {
+    btnZoomOut.addEventListener("click", () => applyZoom(state.zoom / 1.2));
+  }
+
+  if (btnZoomReset) {
+    btnZoomReset.addEventListener("click", () => {
+      state.zoom = 1;
+      state.panX = 0;
+      state.panY = 0;
+      updateTableTransform();
     });
   }
+
+  if (viewport) {
+    viewport.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const rect = viewport.getBoundingClientRect();
+      const ox = e.clientX - rect.left;
+      const oy = e.clientY - rect.top;
+      const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      applyZoom(state.zoom * factor, ox, oy);
+    }, { passive: false });
+
+    let isPointerDown = false;
+    let startX = 0;
+    let startY = 0;
+    let startPanX = 0;
+    let startPanY = 0;
+
+    viewport.addEventListener("pointerdown", (e) => {
+      isPointerDown = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      startPanX = state.panX;
+      startPanY = state.panY;
+      viewport.classList.add("is-dragging");
+      viewport.setPointerCapture(e.pointerId);
+    });
+
+    viewport.addEventListener("pointermove", (e) => {
+      if (!isPointerDown) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      state.panX = startPanX + dx;
+      state.panY = startPanY + dy;
+      updateTableTransform();
+    });
+
+    const endDrag = (e) => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      viewport.classList.remove("is-dragging");
+      if (viewport.hasPointerCapture(e.pointerId)) {
+        viewport.releasePointerCapture(e.pointerId);
+      }
+    };
+
+    viewport.addEventListener("pointerup", endDrag);
+    viewport.addEventListener("pointercancel", endDrag);
+  }
+
+  window.addEventListener("resize", updateTableTransform);
+  updateTableTransform();
 
   function syncCheckboxes() {
     Object.entries(propMap).forEach(([id, prop]) => {
